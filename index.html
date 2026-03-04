@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Style Explorations — Ayachi Samyal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400&family=Caveat:wght@400;600&family=Space+Mono:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Cinzel:wght@400;600&family=Josefin+Sans:wght@100;300;400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#111;color:#fff;}
+
+/* NAV SWITCHER */
+.style-nav{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+  z-index:9999;display:flex;gap:0.5rem;
+  background:rgba(0,0,0,0.85);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.15);
+  padding:0.6rem 1rem;border-radius:100px;
+}
+.style-btn{
+  font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.4rem 0.9rem;border-radius:100px;border:none;cursor:pointer;
+  transition:all 0.2s;background:transparent;color:rgba(255,255,255,0.5);
+}
+.style-btn.active{background:white;color:#111;}
+.style-btn:hover:not(.active){color:white;}
+
+/* EACH STYLE IS A FULL SCREEN */
+.style-panel{display:none;min-height:100vh;}
+.style-panel.active{display:block;}
+
+/* ═══════════════════════════════════════════════
+   STYLE 1: KISSA — Coffee-Shop Shoebox Japan
+   Warm amber, analog grain, cramped intimacy,
+   handwritten notes, old cassette tape energy
+═══════════════════════════════════════════════ */
+#s1{
+  background:#1a130a;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  font-family:'EB Garamond',serif;
+  color:#e8d5b0;
+  padding-bottom:6rem;
+}
+
+.s1-tape-top{
+  height:28px;width:100%;
+  background:repeating-linear-gradient(90deg,
+    rgba(200,120,40,0.6) 0,rgba(200,120,40,0.6) 8px,
+    rgba(240,190,100,0.5) 8px,rgba(240,190,100,0.5) 16px,
+    rgba(200,120,40,0.6) 16px,rgba(200,120,40,0.6) 24px);
+  border-bottom:1px solid rgba(200,120,40,0.3);
+}
+
+.s1-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 2.5rem;
+  border-bottom:1px solid rgba(200,120,40,0.2);
+}
+.s1-logo{
+  font-family:'Caveat',cursive;font-size:1.6rem;font-weight:600;
+  color:#e8b96a;letter-spacing:0.02em;
+}
+.s1-logo span{font-family:'Noto Sans JP',sans-serif;font-size:0.75rem;font-weight:300;opacity:0.45;margin-left:0.5rem;}
+.s1-links{display:flex;gap:0;font-family:'DM Sans',sans-serif;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;}
+.s1-links a{color:rgba(232,213,176,0.45);text-decoration:none;padding:0.4rem 1rem;border-left:1px solid rgba(200,120,40,0.15);transition:color 0.2s;}
+.s1-links a:hover,.s1-links a.act{color:#e8b96a;}
+
+/* Hero — like a pinned note on a cafe corkboard */
+.s1-hero{
+  max-width:900px;margin:3rem auto;padding:0 2.5rem;
+  display:grid;grid-template-columns:1fr 240px;gap:3rem;align-items:start;
+}
+.s1-pinned{
+  background:#f5e8c8;color:#2a1a08;
+  padding:2rem 2.2rem 2.4rem;
+  position:relative;
+  box-shadow:3px 4px 0 rgba(0,0,0,0.4),6px 8px 24px rgba(0,0,0,0.5);
+  transform:rotate(-1.2deg);
+}
+.s1-pin{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  width:16px;height:16px;background:radial-gradient(circle at 35% 35%,#e04040,#901010);
+  border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,0.5);z-index:2;
+}
+.s1-pin::after{
+  content:'';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+  width:2px;height:18px;background:rgba(100,50,20,0.4);
+}
+.s1-pinned-overline{
+  font-family:'DM Sans',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.3em;
+  text-transform:uppercase;color:#8a5020;margin-bottom:0.8rem;
+}
+.s1-pinned h1{
+  font-family:'Caveat',cursive;font-size:2.4rem;font-weight:600;
+  line-height:1.1;color:#1a0e04;margin-bottom:1rem;
+}
+.s1-pinned p{
+  font-family:'EB Garamond',serif;font-size:1rem;line-height:1.75;color:#3a2510;
+  border-top:1px dashed rgba(100,60,20,0.3);padding-top:1rem;
+}
+.s1-ruled-note{
+  display:flex;flex-direction:column;gap:1rem;
+}
+.s1-note{
+  background:#fdf6e3;color:#2a1a08;
+  padding:1rem 1.2rem;
+  position:relative;
+  transform:rotate(var(--nr,0deg));
+  box-shadow:2px 3px 0 rgba(0,0,0,0.35),3px 5px 12px rgba(0,0,0,0.4);
+  background-image:repeating-linear-gradient(transparent,transparent 23px,rgba(100,140,180,0.18) 23px,rgba(100,140,180,0.18) 24px);
+  border-left:3px solid rgba(200,80,40,0.7);
+}
+.s1-note:nth-child(1){--nr:-2deg;}
+.s1-note:nth-child(2){--nr:1.5deg;}
+.s1-note:nth-child(3){--nr:-0.8deg;}
+.s1-note-label{font-family:'DM Sans',sans-serif;font-size:0.55rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#8a5020;margin-bottom:0.3rem;}
+.s1-note-val{font-family:'Caveat',cursive;font-size:1.05rem;color:#1a0e04;}
+
+/* Film strip section */
+.s1-strip-label{
+  font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:600;
+  letter-spacing:0.3em;text-transform:uppercase;color:rgba(232,185,106,0.5);
+  padding:0 2.5rem;margin-top:2.5rem;margin-bottom:1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.s1-strip-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(200,120,40,0.3),transparent);}
+
+.s1-filmstrip{
+  display:flex;gap:0;overflow-x:auto;padding:0 2.5rem;
+  scrollbar-width:none;cursor:grab;
+  background:linear-gradient(90deg,#1a130a,transparent 3%,transparent 97%,#1a130a);
+}
+.s1-filmstrip::-webkit-scrollbar{display:none;}
+.s1-frame{
+  flex-shrink:0;width:200px;
+  background:#0d0906;
+  border:2px solid #2a1e10;
+  position:relative;overflow:visible;
+  margin-right:2px;
+}
+.s1-sprockets{
+  height:16px;background:#0a0704;
+  display:flex;align-items:center;justify-content:space-around;padding:0 6px;
+  border-bottom:1px solid #1a1208;
+}
+.s1-sprocket{width:8px;height:8px;border-radius:2px;background:#1e1610;border:1px solid #2e2016;}
+.s1-frame-img{
+  height:110px;
+  background:var(--fc,linear-gradient(135deg,#3a2010,#5a3820));
+  display:flex;align-items:flex-end;padding:0.5rem;
+  position:relative;overflow:hidden;
+}
+.s1-frame-img::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;pointer-events:none;
+}
+.s1-frame-num{
+  font-family:'Space Mono',monospace;font-size:0.5rem;
+  color:rgba(255,220,120,0.6);position:absolute;top:4px;right:6px;
+}
+.s1-frame-caption{
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;font-style:italic;
+  color:rgba(255,220,150,0.8);line-height:1.2;
+  position:absolute;bottom:6px;left:8px;right:8px;
+  font-family:'Caveat',cursive;
+}
+.s1-frame-bottom{
+  height:16px;background:#0a0704;
+  display:flex;align-items:center;justify-content:space-around;padding:0 6px;
+  border-top:1px solid #1a1208;
+}
+.s1-frame-meta{
+  padding:0.5rem 0.6rem;
+  font-family:'DM Sans',sans-serif;font-size:0.6rem;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,185,106,0.5);
+  border-top:1px solid rgba(200,120,40,0.1);
+}
+
+/* Guide cards */
+.s1-guides{max-width:900px;margin:2.5rem auto 0;padding:0 2.5rem;}
+.s1-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.s1-card{
+  background:#221508;border:1px solid rgba(200,120,40,0.2);
+  padding:1.2rem;position:relative;overflow:hidden;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.s1-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--cb,#c87828);
+}
+.s1-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.4);}
+.s1-card-cat{font-family:'DM Sans',sans-serif;font-size:0.58rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--cb,#c87828);margin-bottom:0.5rem;}
+.s1-card-title{font-family:'Caveat',cursive;font-size:1.15rem;font-weight:600;color:#e8d5b0;line-height:1.25;margin-bottom:0.5rem;}
+.s1-card-desc{font-family:'EB Garamond',serif;font-size:0.88rem;line-height:1.65;color:rgba(232,213,176,0.6);}
+.s1-card-read{display:inline-block;margin-top:0.8rem;font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--cb,#c87828);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;}
+
+
+/* ═══════════════════════════════════════════════
+   STYLE 2: KAISHI — Ink & Paper Editorial
+   Pure monochrome + sumi ink aesthetics,
+   newspaper grid, classical Japanese print energy
+═══════════════════════════════════════════════ */
+#s2{
+  background:#f0ebe0;
+  color:#100e08;
+  font-family:'Libre Baskerville',serif;
+  padding-bottom:6rem;
+}
+
+.s2-nav{
+  border-bottom:3px double rgba(16,14,8,0.4);
+  padding:0;
+}
+.s2-nav-top{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.6rem 2.5rem;
+  border-bottom:1px solid rgba(16,14,8,0.15);
+  font-family:'DM Sans',sans-serif;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(16,14,8,0.4);
+}
+.s2-nav-main{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:1.2rem 2.5rem;
+}
+.s2-nav-links-left,.s2-nav-links-right{
+  display:flex;gap:0;
+}
+.s2-nav-links-right{justify-content:flex-end;}
+.s2-nav-links-left a,.s2-nav-links-right a{
+  font-family:'DM Sans',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(16,14,8,0.5);text-decoration:none;padding:0 1rem;
+  border-right:1px solid rgba(16,14,8,0.12);transition:color 0.15s;
+}
+.s2-nav-links-left a:first-child{padding-left:0;border-left:none;}
+.s2-nav-links-right a:last-child{padding-right:0;border-right:none;}
+.s2-nav-links-left a:hover,.s2-nav-links-right a:hover,.s2-nav-links-left a.act,.s2-nav-links-right a.act{color:#100e08;}
+.s2-logo{
+  text-align:center;
+  font-family:'Noto Serif JP',serif;font-size:2.2rem;font-weight:700;
+  color:#100e08;letter-spacing:0.25em;line-height:1;
+}
+.s2-logo-sub{
+  font-family:'Libre Baskerville',serif;font-size:0.72rem;font-style:italic;
+  color:rgba(16,14,8,0.4);letter-spacing:0.15em;margin-top:0.3rem;text-align:center;
+}
+
+/* Ink brush divider */
+.s2-brush{
+  width:100%;height:8px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 12'%3E%3Cpath d='M0 6 Q300 2 600 6 Q900 10 1200 6' stroke='%23100e08' stroke-width='2.5' fill='none' stroke-linecap='round' opacity='0.35'/%3E%3Cpath d='M0 7 Q400 4 800 7 Q1000 9 1200 7' stroke='%23100e08' stroke-width='1' fill='none' opacity='0.15'/%3E%3C/svg%3E") center/cover no-repeat;
+  margin:0;
+}
+
+/* Masonry layout */
+.s2-wrap{max-width:1100px;margin:0 auto;padding:2.5rem 2.5rem 0;}
+
+/* FEATURED — newspaper fold */
+.s2-feature{
+  display:grid;grid-template-columns:1.6fr 1fr;gap:0;
+  border:1px solid rgba(16,14,8,0.2);
+  margin-bottom:1.5rem;
+}
+.s2-feature-main{
+  padding:2rem 2.2rem;
+  border-right:1px solid rgba(16,14,8,0.15);
+}
+.s2-eyebrow{
+  font-family:'DM Sans',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;
+  color:#8a5820;display:flex;align-items:center;gap:0.6rem;margin-bottom:0.8rem;
+}
+.s2-eyebrow::before{content:'';width:20px;height:1.5px;background:#8a5820;display:inline-block;}
+.s2-feature-title{
+  font-family:'Cinzel',serif;font-size:clamp(1.4rem,3vw,2.4rem);
+  font-weight:600;line-height:1.15;color:#100e08;margin-bottom:1rem;
+  border-bottom:1px solid rgba(16,14,8,0.15);padding-bottom:1rem;
+}
+.s2-feature-body{font-size:0.95rem;line-height:1.85;color:rgba(16,14,8,0.75);}
+.s2-feature-body p+p{margin-top:0.8rem;}
+.s2-feature-cta{
+  display:inline-block;margin-top:1.2rem;
+  font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  background:#100e08;color:#f0ebe0;padding:0.5rem 1.2rem;text-decoration:none;
+  transition:background 0.2s;
+}
+.s2-feature-cta:hover{background:#8a5820;}
+.s2-feature-side{padding:1.5rem;}
+.s2-aside-block{padding:0.8rem 0;border-bottom:1px solid rgba(16,14,8,0.1);}
+.s2-aside-block:last-child{border-bottom:none;}
+.s2-aside-label{font-family:'DM Sans',sans-serif;font-size:0.55rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:rgba(16,14,8,0.35);margin-bottom:0.4rem;}
+.s2-aside-title{font-family:'Cinzel',serif;font-size:0.85rem;color:#100e08;line-height:1.3;margin-bottom:0.3rem;}
+.s2-aside-desc{font-size:0.78rem;color:rgba(16,14,8,0.55);line-height:1.6;}
+
+/* Stamp label */
+.s2-stamp{
+  display:inline-block;border:2px solid rgba(16,14,8,0.35);
+  padding:0.2rem 0.6rem;
+  font-family:'DM Sans',sans-serif;font-size:0.52rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(16,14,8,0.55);
+  filter:url(#ink-bleed);
+  position:relative;
+}
+.s2-stamp::before{content:'';position:absolute;inset:2px;border:1px solid rgba(16,14,8,0.15);}
+
+/* SVG filter for ink */
+.svg-filters{position:absolute;width:0;height:0;overflow:hidden;}
+
+/* Grid masonry */
+.s2-grid{
+  columns:3;column-gap:1.5rem;
+}
+.s2-cell{
+  break-inside:avoid;margin-bottom:1.5rem;
+  border:1px solid rgba(16,14,8,0.15);
+  background:#f8f4eb;
+  position:relative;overflow:hidden;
+  transition:box-shadow 0.2s;
+}
+.s2-cell:hover{box-shadow:3px 3px 0 rgba(16,14,8,0.2);}
+.s2-cell-bar{height:3px;background:var(--sb,#8a5820);}
+.s2-cell-body{padding:1.1rem 1.2rem;}
+.s2-cell-title{font-family:'Cinzel',serif;font-size:0.92rem;color:#100e08;line-height:1.3;margin-bottom:0.5rem;}
+.s2-cell-title a{color:inherit;text-decoration:none;}
+.s2-cell-title a:hover{color:#8a5820;}
+.s2-cell-desc{font-size:0.82rem;line-height:1.7;color:rgba(16,14,8,0.6);}
+.s2-cell-meta{
+  padding:0.5rem 1.2rem;border-top:1px solid rgba(16,14,8,0.1);
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'DM Sans',sans-serif;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(16,14,8,0.35);
+}
+.s2-cell-meta a{color:#8a5820;text-decoration:none;font-weight:700;}
+
+/* Washi bookmark tabs */
+.s2-tabs{display:flex;gap:0;margin-bottom:2rem;border-bottom:2px solid rgba(16,14,8,0.2);}
+.s2-tab{
+  font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
+  padding:0.5rem 1.2rem;border:1px solid rgba(16,14,8,0.2);border-bottom:none;
+  color:rgba(16,14,8,0.5);cursor:pointer;transition:all 0.15s;
+  background:transparent;margin-right:-1px;position:relative;bottom:-2px;
+}
+.s2-tab.act{background:#f8f4eb;color:#100e08;border-color:rgba(16,14,8,0.35);border-bottom-color:#f8f4eb;}
+.s2-tab:hover:not(.act){background:rgba(16,14,8,0.04);}
+
+
+/* ═══════════════════════════════════════════════
+   STYLE 3: SAKURA BRUTALIST
+   Hot pink + black + white, raw grid,
+   magazine tear-out, Y2K meets Tokyo Shibuya
+═══════════════════════════════════════════════ */
+#s3{
+  background:#fff;
+  color:#0a0a0a;
+  font-family:'Josefin Sans',sans-serif;
+  padding-bottom:6rem;
+}
+
+.s3-ticker{
+  background:#ff1a6b;height:32px;display:flex;align-items:center;overflow:hidden;
+}
+.s3-ticker-inner{
+  white-space:nowrap;animation:s3tick 25s linear infinite;
+  font-family:'Space Mono',monospace;font-size:0.7rem;font-weight:700;
+  letter-spacing:0.25em;text-transform:uppercase;color:white;padding-left:100%;
+}
+@keyframes s3tick{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+
+.s3-nav{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;
+  border-bottom:3px solid #0a0a0a;
+}
+.s3-logo{
+  padding:0 2rem;display:flex;align-items:center;
+  border-right:3px solid #0a0a0a;
+  font-family:'Space Mono',monospace;font-size:0.85rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  background:#0a0a0a;color:#fff;
+}
+.s3-logo span{color:#ff1a6b;}
+.s3-nav-links{display:flex;align-items:stretch;}
+.s3-nav-links a{
+  display:flex;align-items:center;
+  font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:#0a0a0a;text-decoration:none;padding:0 1.2rem;
+  border-right:2px solid rgba(10,10,10,0.1);transition:background 0.1s,color 0.1s;
+}
+.s3-nav-links a:hover,.s3-nav-links a.act{background:#ff1a6b;color:#fff;border-color:#ff1a6b;}
+.s3-nav-right{display:flex;align-items:center;padding:0 1.5rem;font-family:'Space Mono',monospace;font-size:0.6rem;color:rgba(10,10,10,0.3);border-left:2px solid rgba(10,10,10,0.1);}
+
+/* Hero — raw full bleed */
+.s3-hero{
+  display:grid;grid-template-columns:1fr 1fr;min-height:60vh;
+  border-bottom:3px solid #0a0a0a;
+}
+.s3-hero-left{
+  background:#ff1a6b;padding:3rem 3rem 2rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-right:3px solid #0a0a0a;
+  position:relative;overflow:hidden;
+}
+.s3-hero-left::before{
+  content:'日本';
+  position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:12rem;
+  color:rgba(255,255,255,0.08);line-height:1;pointer-events:none;
+}
+.s3-hero-overline{
+  font-family:'Space Mono',monospace;font-size:0.62rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;
+  color:rgba(255,255,255,0.65);display:flex;align-items:center;gap:0.8rem;
+}
+.s3-hero-overline::before{content:'';width:24px;height:2px;background:white;}
+.s3-hero-title{
+  font-family:'Space Mono',monospace;font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:700;line-height:0.9;letter-spacing:-0.02em;
+  color:#fff;text-transform:uppercase;
+}
+.s3-hero-title em{color:#0a0a0a;font-style:normal;}
+.s3-hero-cta{
+  display:inline-flex;align-items:center;gap:0.8rem;
+  font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  background:#0a0a0a;color:#fff;padding:0.7rem 1.5rem;text-decoration:none;
+  transition:background 0.15s;width:fit-content;
+}
+.s3-hero-cta:hover{background:#fff;color:#0a0a0a;}
+
+.s3-hero-right{
+  padding:0;
+  display:grid;grid-template-rows:1fr 1fr;
+}
+.s3-hero-r-top{
+  border-bottom:3px solid #0a0a0a;
+  padding:2rem;display:flex;flex-direction:column;justify-content:center;
+}
+.s3-hero-r-top h2{font-family:'Space Mono',monospace;font-size:0.8rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#0a0a0a;margin-bottom:0.6rem;}
+.s3-hero-r-top p{font-family:'Josefin Sans',sans-serif;font-size:0.95rem;font-weight:300;color:rgba(10,10,10,0.65);line-height:1.7;}
+.s3-hero-r-bottom{
+  background:#0a0a0a;padding:2rem;
+  display:flex;flex-direction:column;gap:0.8rem;
+}
+.s3-stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:0.6rem;}
+.s3-stat:last-child{border-bottom:none;padding-bottom:0;}
+.s3-stat-num{font-family:'Space Mono',monospace;font-size:1.6rem;font-weight:700;color:#ff1a6b;}
+.s3-stat-label{font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+
+/* Grid cards — brutalist */
+.s3-main{max-width:1200px;margin:0 auto;padding:2.5rem 2rem;}
+.s3-section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.5rem;border-bottom:2px solid #0a0a0a;padding-bottom:0.8rem;
+}
+.s3-section-head h3{font-family:'Space Mono',monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;}
+.s3-section-head span{font-family:'Space Mono',monospace;font-size:0.58rem;color:rgba(10,10,10,0.35);letter-spacing:0.1em;}
+
+/* Film strip */
+.s3-strip{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;border:2px solid #0a0a0a;margin-bottom:2.5rem;}
+.s3-strip::-webkit-scrollbar{display:none;}
+.s3-strip-card{
+  flex-shrink:0;width:220px;border-right:2px solid #0a0a0a;
+  padding:1.2rem;position:relative;
+  transition:background 0.15s;cursor:pointer;
+}
+.s3-strip-card:last-child{border-right:none;}
+.s3-strip-card:hover{background:#ff1a6b;}
+.s3-strip-card:hover .s3-sc-title,.s3-strip-card:hover .s3-sc-cat{color:#fff;}
+.s3-sc-num{
+  font-family:'Space Mono',monospace;font-size:0.55rem;color:rgba(10,10,10,0.25);
+  letter-spacing:0.1em;margin-bottom:0.8rem;
+}
+.s3-sc-cat{font-family:'Space Mono',monospace;font-size:0.58rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#ff1a6b;margin-bottom:0.5rem;transition:color 0.15s;}
+.s3-sc-title{font-family:'Space Mono',monospace;font-size:0.78rem;font-weight:700;line-height:1.35;color:#0a0a0a;transition:color 0.15s;margin-bottom:0.5rem;}
+.s3-sc-time{font-family:'Josefin Sans',sans-serif;font-size:0.65rem;font-weight:300;color:rgba(10,10,10,0.4);}
+
+/* Cards */
+.s3-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid #0a0a0a;}
+.s3-card{border-right:2px solid #0a0a0a;border-bottom:2px solid #0a0a0a;padding:1.3rem;}
+.s3-card:nth-child(3n){border-right:none;}
+.s3-card:nth-child(4),.s3-card:nth-child(5),.s3-card:nth-child(6){border-bottom:none;}
+.s3-card:hover{background:#ff1a6b;}
+.s3-card:hover .s3-card-title,.s3-card:hover .s3-card-cat,.s3-card:hover .s3-card-desc{color:#fff;}
+.s3-card-cat{font-family:'Space Mono',monospace;font-size:0.55rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#ff1a6b;margin-bottom:0.5rem;transition:color 0.15s;}
+.s3-card-title{font-family:'Space Mono',monospace;font-size:0.8rem;font-weight:700;line-height:1.4;color:#0a0a0a;margin-bottom:0.6rem;transition:color 0.15s;}
+.s3-card-desc{font-family:'Josefin Sans',sans-serif;font-size:0.85rem;font-weight:300;color:rgba(10,10,10,0.6);line-height:1.65;transition:color 0.15s;}
+
+
+/* ═══════════════════════════════════════════════
+   STYLE 4: MORI — Forest / Nature Naturalist
+   Sage, clay, moss, cream — nature journal,
+   botanical illustration, field notes aesthetic
+═══════════════════════════════════════════════ */
+#s4{
+  background:#f2ece0;
+  color:#2a2218;
+  font-family:'Lora',serif;
+  padding-bottom:6rem;
+}
+
+.s4-header-bg{
+  background:#3a4a35;
+  padding:2rem 3rem 0;
+  position:relative;overflow:hidden;
+}
+.s4-header-bg::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.s4-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:2.5rem;position:relative;z-index:1;
+}
+.s4-logo{
+  display:flex;flex-direction:column;
+}
+.s4-logo-main{font-family:'Lora',serif;font-size:1.1rem;font-style:italic;font-weight:400;color:#e8e0d0;}
+.s4-logo-jp{font-family:'Noto Serif JP',serif;font-size:0.68rem;font-weight:300;color:rgba(232,224,208,0.4);letter-spacing:0.2em;}
+.s4-nav-links{display:flex;gap:0.2rem;}
+.s4-nav-links a{
+  font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(232,224,208,0.5);text-decoration:none;padding:0.35rem 0.8rem;
+  border:1px solid rgba(232,224,208,0.1);border-radius:100px;transition:all 0.15s;
+}
+.s4-nav-links a:hover,.s4-nav-links a.act{background:rgba(232,224,208,0.12);color:rgba(232,224,208,0.9);border-color:rgba(232,224,208,0.25);}
+
+/* Hero — field journal spread */
+.s4-hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;z-index:1;
+}
+.s4-hero-left{
+  padding:2rem 2.5rem 2.5rem 0;
+  border-right:1px solid rgba(232,224,208,0.12);
+}
+.s4-hero-season{
+  display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;
+  font-family:'DM Sans',sans-serif;font-size:0.6rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;
+  color:rgba(232,224,208,0.45);
+}
+.s4-hero-season::before{content:'';width:16px;height:1px;background:rgba(232,224,208,0.3);}
+.s4-hero-title{
+  font-family:'Lora',serif;font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:600;line-height:1.05;color:#f0e8d8;margin-bottom:1rem;
+}
+.s4-hero-title em{font-style:italic;color:#8ab878;}
+.s4-hero-desc{font-size:0.95rem;line-height:1.8;color:rgba(232,224,208,0.6);max-width:380px;margin-bottom:1.5rem;}
+.s4-hero-right{
+  padding:2rem 0 2.5rem 2.5rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.s4-specimen{
+  background:rgba(232,224,208,0.06);border:1px solid rgba(232,224,208,0.1);
+  padding:0.9rem 1rem;display:flex;gap:0.8rem;align-items:flex-start;
+  transition:background 0.2s;cursor:pointer;position:relative;
+}
+.s4-specimen:hover{background:rgba(232,224,208,0.1);}
+.s4-specimen::before{
+  content:var(--icon,'✦');
+  width:32px;height:32px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(138,184,120,0.2);color:#8ab878;
+  font-size:0.85rem;border-radius:50%;
+}
+.s4-spec-label{font-family:'DM Sans',sans-serif;font-size:0.58rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,224,208,0.35);margin-bottom:0.2rem;}
+.s4-spec-title{font-family:'Lora',serif;font-size:0.88rem;color:rgba(232,224,208,0.85);line-height:1.3;}
+
+/* Rule + grass */
+.s4-rule{
+  height:60px;background:#3a4a35;
+  clip-path:polygon(0 0, 100% 0, 100% 60%, 85% 100%, 70% 70%, 55% 100%, 40% 65%, 25% 100%, 10% 75%, 0 100%);
+}
+
+/* Main content */
+.s4-main{max-width:1100px;margin:0 auto;padding:2.5rem 3rem;}
+
+/* Field notes accordion */
+.s4-accordion{margin-bottom:2.5rem;}
+.s4-acc-item{
+  border:1px solid rgba(42,34,24,0.15);
+  margin-bottom:-1px;
+  background:#f8f3e8;
+  position:relative;overflow:visible;
+}
+.s4-acc-trigger{
+  width:100%;display:flex;align-items:center;gap:1.2rem;
+  padding:1rem 1.5rem;background:none;border:none;cursor:pointer;
+  text-align:left;
+}
+.s4-acc-num{
+  font-family:'Lora',serif;font-size:2rem;font-weight:600;
+  color:rgba(42,34,24,0.12);line-height:1;flex-shrink:0;width:2.5rem;
+}
+.s4-acc-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--ai-bg,rgba(138,184,120,0.15));
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;flex-shrink:0;
+  border:1px solid var(--ai-border,rgba(138,184,120,0.3));
+  color:var(--ai-color,#4a7a45);
+}
+.s4-acc-heading{flex:1;}
+.s4-acc-label{font-family:'DM Sans',sans-serif;font-size:0.58rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(42,34,24,0.4);margin-bottom:0.1rem;}
+.s4-acc-title{font-family:'Lora',serif;font-size:1.05rem;color:#2a2218;}
+.s4-acc-arrow{
+  font-family:'DM Sans',sans-serif;font-size:0.8rem;color:rgba(42,34,24,0.3);
+  transition:transform 0.3s;flex-shrink:0;
+}
+.s4-acc-item.open .s4-acc-arrow{transform:rotate(180deg);}
+.s4-acc-body{
+  display:none;padding:0 1.5rem 1.5rem;
+  border-top:1px solid rgba(42,34,24,0.08);
+}
+.s4-acc-item.open .s4-acc-body{display:block;}
+.s4-acc-desc{font-size:0.9rem;line-height:1.8;color:rgba(42,34,24,0.65);margin-bottom:1.2rem;margin-top:0.8rem;}
+.s4-acc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;}
+.s4-acc-card{
+  background:#fff;border:1px solid rgba(42,34,24,0.1);padding:0.9rem;
+  position:relative;
+}
+.s4-acc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--ai-bg2,#8ab878);}
+.s4-acc-card h4{font-family:'Lora',serif;font-size:0.88rem;color:#2a2218;margin-bottom:0.3rem;line-height:1.3;}
+.s4-acc-card p{font-size:0.78rem;color:rgba(42,34,24,0.55);line-height:1.6;}
+.s4-acc-card a{font-family:'DM Sans',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--ai-color2,#4a7a45);text-decoration:none;display:block;margin-top:0.6rem;border-bottom:1px solid currentColor;padding-bottom:1px;width:fit-content;}
+
+/* Sticky note */
+.s4-sticky{
+  background:#fef9c3;
+  padding:1.2rem 1.4rem;
+  transform:rotate(1deg);
+  box-shadow:3px 4px 0 rgba(42,34,24,0.1),4px 6px 12px rgba(42,34,24,0.08);
+  position:relative;margin-bottom:2rem;
+  background-image:repeating-linear-gradient(transparent,transparent 27px,rgba(100,140,200,0.12) 27px,rgba(100,140,200,0.12) 28px);
+}
+.s4-sticky::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,rgba(200,180,40,0.6),rgba(220,200,60,0.4),rgba(200,180,40,0.6));
+  box-shadow:0 2px 4px rgba(100,90,0,0.2);
+}
+.s4-sticky h3{font-family:'Caveat',cursive;font-size:1.2rem;color:#2a2218;margin-bottom:0.4rem;margin-top:0.2rem;}
+.s4-sticky p{font-family:'Lora',serif;font-size:0.85rem;line-height:1.7;color:rgba(42,34,24,0.75);}
+
+
+/* ═══════════════════════════════════════════════
+   STYLE 5: YORU — Midnight Tokyo / Neon Noir
+   Deep navy, neon pink + cyan, rain-soaked
+   city windows, vaporwave × Japanese signage
+═══════════════════════════════════════════════ */
+#s5{
+  background:#060a14;
+  color:#e0eaf8;
+  font-family:'DM Sans',sans-serif;
+  padding-bottom:6rem;
+}
+
+/* Rain overlay */
+#s5::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,transparent 2px,
+      rgba(100,180,255,0.015) 2px,rgba(100,180,255,0.015) 4px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent,transparent 40px,
+      rgba(100,180,255,0.01) 40px,rgba(100,180,255,0.01) 41px
+    );
+}
+
+.s5-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 2.5rem;
+  border-bottom:1px solid rgba(100,180,255,0.08);
+  position:relative;z-index:1;
+  background:rgba(6,10,20,0.9);backdrop-filter:blur(12px);
+  position:sticky;top:0;
+}
+.s5-logo{
+  font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:700;
+  letter-spacing:0.3em;
+  background:linear-gradient(135deg,#ff2d87,#00d4ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.s5-logo-en{font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:rgba(224,234,248,0.3);margin-left:0.8rem;background:none;-webkit-text-fill-color:rgba(224,234,248,0.3);}
+.s5-links{display:flex;gap:0.2rem;}
+.s5-links a{
+  font-family:'Space Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(224,234,248,0.35);text-decoration:none;padding:0.35rem 0.8rem;
+  border:1px solid transparent;border-radius:3px;transition:all 0.15s;
+}
+.s5-links a:hover,.s5-links a.act{color:#ff2d87;border-color:rgba(255,45,135,0.25);background:rgba(255,45,135,0.05);}
+
+/* Neon hero */
+.s5-hero{
+  min-height:70vh;display:grid;grid-template-columns:1fr 1fr;
+  position:relative;z-index:1;overflow:hidden;
+}
+.s5-hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 20% 50%,rgba(255,45,135,0.06),transparent),
+    radial-gradient(ellipse 60% 80% at 80% 50%,rgba(0,212,255,0.06),transparent);
+  pointer-events:none;
+}
+.s5-hero-left{
+  padding:4rem 3rem;
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(100,180,255,0.06);
+  position:relative;
+}
+.s5-neon-line{
+  width:40px;height:2px;
+  background:linear-gradient(90deg,#ff2d87,transparent);
+  margin-bottom:1.5rem;
+}
+.s5-hero-label{
+  font-family:'Space Mono',monospace;font-size:0.6rem;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:rgba(255,45,135,0.7);margin-bottom:1rem;
+}
+.s5-hero-title{
+  font-family:'Noto Serif JP',serif;font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:700;line-height:1.05;letter-spacing:0.05em;
+  color:#e0eaf8;margin-bottom:0.5rem;
+}
+.s5-hero-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,#ff2d87,#ff80b0);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.s5-hero-subtitle{
+  font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:300;
+  line-height:1.75;color:rgba(224,234,248,0.5);
+  max-width:400px;margin-bottom:2rem;
+}
+.s5-hero-btn{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  border:1px solid rgba(255,45,135,0.4);color:#ff2d87;
+  padding:0.7rem 1.5rem;text-decoration:none;
+  position:relative;overflow:hidden;transition:all 0.2s;width:fit-content;
+}
+.s5-hero-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,45,135,0.08),rgba(0,212,255,0.05));
+}
+.s5-hero-btn:hover{border-color:rgba(255,45,135,0.8);color:#fff;box-shadow:0 0 20px rgba(255,45,135,0.2);}
+
+.s5-hero-right{
+  padding:2rem;
+  display:grid;grid-template-rows:1fr 1fr;gap:1px;
+  background:rgba(100,180,255,0.04);
+}
+.s5-panel{
+  padding:2rem;
+  background:#060a14;
+  border:1px solid rgba(100,180,255,0.06);
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+  transition:border-color 0.2s;cursor:pointer;
+}
+.s5-panel:hover{border-color:rgba(255,45,135,0.2);}
+.s5-panel::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--pc,rgba(255,45,135,0.3)),transparent);
+}
+.s5-panel-num{
+  font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.2em;
+  color:rgba(224,234,248,0.15);margin-bottom:0.8rem;
+}
+.s5-panel-cat{font-family:'Space Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--pc-color,#ff2d87);margin-bottom:0.4rem;}
+.s5-panel-title{font-family:'Noto Serif JP',serif;font-size:1rem;color:#e0eaf8;line-height:1.4;margin-bottom:0.5rem;}
+.s5-panel-jp{font-family:'Noto Sans JP',sans-serif;font-size:0.65rem;font-weight:300;letter-spacing:0.2em;color:rgba(224,234,248,0.2);}
+
+/* Horizontal scroll strip — neon window */
+.s5-strip-wrap{position:relative;z-index:1;padding:2.5rem 0;}
+.s5-strip-head{
+  display:flex;align-items:center;gap:1rem;padding:0 2.5rem;margin-bottom:1.2rem;
+}
+.s5-strip-label{font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:rgba(0,212,255,0.6);}
+.s5-strip-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(0,212,255,0.3),transparent);}
+.s5-scroll{
+  display:flex;gap:1rem;overflow-x:auto;scrollbar-width:none;
+  padding:0 2.5rem;
+}
+.s5-scroll::-webkit-scrollbar{display:none;}
+.s5-window{
+  flex-shrink:0;width:200px;
+  border:1px solid rgba(100,180,255,0.1);
+  position:relative;overflow:hidden;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  cursor:pointer;
+}
+.s5-window:hover{
+  border-color:rgba(0,212,255,0.3);
+  box-shadow:0 0 20px rgba(0,212,255,0.06),inset 0 0 20px rgba(0,212,255,0.03);
+}
+.s5-window-top{
+  height:120px;
+  background:var(--wbg,linear-gradient(135deg,#0a1428,#1a2a3a));
+  position:relative;overflow:hidden;
+  border-bottom:1px solid rgba(100,180,255,0.08);
+}
+.s5-window-top::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 80% at 50% 100%,var(--wglow,rgba(0,212,255,0.08)),transparent);
+}
+.s5-window-glyph{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Noto Serif JP',serif;font-size:3rem;font-weight:700;
+  color:rgba(255,255,255,0.04);letter-spacing:0;
+}
+.s5-window-body{padding:0.8rem;}
+.s5-wcat{font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--wcolor,rgba(0,212,255,0.6));margin-bottom:0.3rem;}
+.s5-wtitle{font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:500;color:#e0eaf8;line-height:1.35;margin-bottom:0.3rem;}
+.s5-wtime{font-family:'Space Mono',monospace;font-size:0.52rem;color:rgba(224,234,248,0.2);}
+
+/* Cards — glass */
+.s5-cards-wrap{position:relative;z-index:1;padding:0 2.5rem 2.5rem;}
+.s5-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.s5-card{
+  border:1px solid rgba(100,180,255,0.08);
+  padding:1.5rem;
+  background:rgba(255,255,255,0.02);
+  backdrop-filter:blur(4px);
+  position:relative;overflow:hidden;
+  transition:border-color 0.2s,box-shadow 0.2s;cursor:pointer;
+}
+.s5-card:hover{border-color:rgba(255,45,135,0.2);box-shadow:0 0 30px rgba(255,45,135,0.04);}
+.s5-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,45,135,0.3),transparent);
+}
+.s5-card-cat{font-family:'Space Mono',monospace;font-size:0.58rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,45,135,0.6);margin-bottom:0.6rem;}
+.s5-card-title{font-family:'Noto Serif JP',serif;font-size:0.95rem;color:#e0eaf8;line-height:1.45;margin-bottom:0.5rem;}
+.s5-card-desc{font-size:0.82rem;font-weight:300;color:rgba(224,234,248,0.45);line-height:1.7;margin-bottom:0.8rem;}
+.s5-card-read{
+  font-family:'Space Mono',monospace;font-size:0.58rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  color:rgba(0,212,255,0.6);text-decoration:none;border-bottom:1px solid rgba(0,212,255,0.2);padding-bottom:2px;
+  transition:color 0.15s,border-color 0.15s;
+}
+.s5-card-read:hover{color:#00d4ff;border-color:rgba(0,212,255,0.5);}
+.s5-card-jp{
+  position:absolute;bottom:1rem;right:1rem;
+  font-family:'Noto Sans JP',sans-serif;font-size:1.8rem;font-weight:700;
+  color:rgba(255,255,255,0.025);line-height:1;pointer-events:none;
+}
+
+/* Washi tabs for S5 */
+.s5-tabs{display:flex;gap:0.5rem;padding:0 2.5rem;margin-bottom:1.5rem;position:relative;z-index:1;}
+.s5-tab{
+  font-family:'Space Mono',monospace;font-size:0.58rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  padding:0.35rem 0.9rem;border:1px solid rgba(100,180,255,0.1);
+  color:rgba(224,234,248,0.3);cursor:pointer;transition:all 0.15s;background:transparent;
+  border-radius:2px;
+}
+.s5-tab.act{border-color:rgba(0,212,255,0.3);color:#00d4ff;background:rgba(0,212,255,0.05);}
+.s5-tab:hover:not(.act){border-color:rgba(100,180,255,0.2);color:rgba(224,234,248,0.6);}
+
+
+/* ── SHARED UTILS ────── */
+.read-link{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.4rem 1rem;text-decoration:none;
+  transition:all 0.15s;margin-top:0.8rem;
+}
+</style>
+</head>
+<body>
+
+<!-- SVG FILTERS -->
+<svg class="svg-filters" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ink-bleed" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.08" numOctaves="3" seed="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- STYLE SWITCHER NAV -->
+<nav class="style-nav">
+  <button class="style-btn active" onclick="show(1)">01 Kissa</button>
+  <button class="style-btn" onclick="show(2)">02 Kaishi</button>
+  <button class="style-btn" onclick="show(3)">03 Brutalist</button>
+  <button class="style-btn" onclick="show(4)">04 Mori</button>
+  <button class="style-btn" onclick="show(5)">05 Yoru</button>
+</nav>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- STYLE 1: KISSA                      -->
+<!-- ═══════════════════════════════════ -->
+<div id="s1" class="style-panel active">
+  <div class="s1-tape-top"></div>
+  <nav class="s1-nav">
+    <div class="s1-logo">Ayachi Samyal <span>綾智</span></div>
+    <div class="s1-links">
+      <a href="#">Home</a>
+      <a href="#" class="act">Guides</a>
+      <a href="#">About</a>
+    </div>
+  </nav>
+
+  <div class="s1-hero">
+    <div class="s1-pinned">
+      <div class="s1-pin"></div>
+      <div class="s1-pinned-overline">Practical Guides · 実用ガイド</div>
+      <h1>A Year in Japan,<br>Documented.</h1>
+      <p>Everything I wish I'd had before I left India at 16. Packing lists tested over a full year. The essay that actually won. The shape of the year nobody describes.</p>
+    </div>
+    <div class="s1-ruled-note">
+      <div class="s1-note">
+        <div class="s1-note-label">Scholar</div>
+        <div class="s1-note-val">Kakehashi 2021 ✦</div>
+      </div>
+      <div class="s1-note">
+        <div class="s1-note-label">Base</div>
+        <div class="s1-note-val">Yokohama, Japan</div>
+      </div>
+      <div class="s1-note">
+        <div class="s1-note-label">Guides</div>
+        <div class="s1-note-val">8 published so far ♡</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s1-strip-label">Film Roll · 記録</div>
+  <div class="s1-filmstrip">
+    <div class="s1-frame" style="--fc:linear-gradient(135deg,#3a1a08,#7a3a18);">
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-img"><div class="s1-frame-num">001</div><div class="s1-frame-caption">first morning in Yokohama</div></div>
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-meta">Kakehashi · Apr 2021</div>
+    </div>
+    <div class="s1-frame" style="--fc:linear-gradient(135deg,#1a3820,#2a5830);">
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-img"><div class="s1-frame-num">002</div><div class="s1-frame-caption">host mom's bento ♡</div></div>
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-meta">Food · Daily Life</div>
+    </div>
+    <div class="s1-frame" style="--fc:linear-gradient(135deg,#2a1a38,#4a2a5a);">
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-img"><div class="s1-frame-num">003</div><div class="s1-frame-caption">bus 111 every morning</div></div>
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-meta">Commute · Transport</div>
+    </div>
+    <div class="s1-frame" style="--fc:linear-gradient(135deg,#3a2808,#6a4818);">
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-img"><div class="s1-frame-num">004</div><div class="s1-frame-caption">ichigo matsuri day</div></div>
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-meta">Festival · Seasonal</div>
+    </div>
+    <div class="s1-frame" style="--fc:linear-gradient(135deg,#1a2838,#2a3a5a);">
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-img"><div class="s1-frame-num">005</div><div class="s1-frame-caption">kyuudo practice, school gym</div></div>
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-meta">Culture · School Life</div>
+    </div>
+    <div class="s1-frame" style="--fc:linear-gradient(135deg,#381820,#582838);">
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-img"><div class="s1-frame-num">006</div><div class="s1-frame-caption">the last day nobody warns you</div></div>
+      <div class="s1-sprockets"><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div><div class="s1-sprocket"></div></div>
+      <div class="s1-frame-meta">Farewell · Emotional</div>
+    </div>
+  </div>
+
+  <div class="s1-guides" style="margin-top:2.5rem;">
+    <div class="s1-strip-label">All Guides · 全ガイド</div>
+    <div class="s1-cards" style="margin-top:1rem;">
+      <div class="s1-card" style="--cb:#c87828;">
+        <div class="s1-card-cat">Application</div>
+        <div class="s1-card-title">Complete Kakehashi Application Guide 2026</div>
+        <div class="s1-card-desc">Essays, interviews, what the committee actually wants from you.</div>
+        <a href="#" class="s1-card-read">Read guide →</a>
+      </div>
+      <div class="s1-card" style="--cb:#4a7a45;">
+        <div class="s1-card-cat">Packing</div>
+        <div class="s1-card-title">What to Pack for a Year in Japan</div>
+        <div class="s1-card-desc">Tested over a full year in Yokohama. Bring, skip, buy there.</div>
+        <a href="#" class="s1-card-read">Read guide →</a>
+      </div>
+      <div class="s1-card" style="--cb:#7a5020;">
+        <div class="s1-card-cat">Daily Life</div>
+        <div class="s1-card-title">What My Host Mom Packed in My Bento</div>
+        <div class="s1-card-desc">Every item, every morning. Bento culture decoded.</div>
+        <a href="#" class="s1-card-read">Read guide →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- STYLE 2: KAISHI                     -->
+<!-- ═══════════════════════════════════ -->
+<div id="s2" class="style-panel">
+  <nav class="s2-nav">
+    <div class="s2-nav-top">
+      <span>Practical Guides for Japan Exchange Students</span>
+      <span>Kakehashi 2021 · Yokohama, Japan</span>
+    </div>
+    <div class="s2-nav-main">
+      <div class="s2-nav-links-left">
+        <a href="#">Home</a>
+        <a href="#" class="act">Guides</a>
+        <a href="#">Essays</a>
+      </div>
+      <div>
+        <div class="s2-logo">綾智のガイド</div>
+        <div class="s2-logo-sub">Ayachi Samyal · Japan Exchange Guides</div>
+      </div>
+      <div class="s2-nav-links-right">
+        <a href="#">Packing</a>
+        <a href="#">Budget</a>
+        <a href="#">About</a>
+      </div>
+    </div>
+  </nav>
+  <div class="s2-brush"></div>
+
+  <div class="s2-wrap">
+    <!-- Featured -->
+    <div class="s2-feature" style="margin-bottom:2rem;">
+      <div class="s2-feature-main">
+        <div class="s2-eyebrow">Start Here · 始めよう</div>
+        <h1 class="s2-feature-title">Complete Guide to the Asia Kakehashi Project 2026</h1>
+        <div class="s2-feature-body">
+          <p>Everything you need to apply — eligibility, documents, what the essay committee actually wants, interview prep, and what the year itself looks like from the inside.</p>
+          <p>Written by a 2021 scholar selected from India at 16. One of 21 from India, 250 across Asia.</p>
+        </div>
+        <a href="#" class="s2-feature-cta">Read Guide →</a>
+      </div>
+      <div class="s2-feature-side">
+        <div class="s2-aside-block">
+          <div class="s2-aside-label">↳ Featured</div>
+          <div class="s2-aside-title">Japan Exchange Survival Guide</div>
+          <div class="s2-aside-desc">Culture shock, homesickness, and actually thriving. Real talk.</div>
+        </div>
+        <div class="s2-aside-block">
+          <div class="s2-aside-label">↳ Most Read</div>
+          <div class="s2-aside-title">What to Pack for a Year in Japan</div>
+          <div class="s2-aside-desc">Tested over a full year in Yokohama.</div>
+        </div>
+        <div class="s2-aside-block">
+          <div class="s2-aside-label">↳ Emotional</div>
+          <div class="s2-aside-title">The Last Day in Japan Nobody Warns You About</div>
+          <div class="s2-aside-desc">Goodbyes, the last train.</div>
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <span class="s2-stamp" style="filter:url(#ink-bleed);">架け橋</span>
+          <span class="s2-stamp" style="filter:url(#ink-bleed);">横浜 2021</span>
+          <span class="s2-stamp" style="filter:url(#ink-bleed);">日本留学</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="s2-tabs">
+      <div class="s2-tab act">All Guides</div>
+      <div class="s2-tab">Application</div>
+      <div class="s2-tab">Daily Life</div>
+      <div class="s2-tab">Food</div>
+      <div class="s2-tab">Essentials</div>
+    </div>
+
+    <!-- Masonry -->
+    <div class="s2-grid">
+      <div class="s2-cell" style="--sb:#8a5820;">
+        <div class="s2-cell-bar"></div>
+        <div class="s2-cell-body">
+          <div class="s2-cell-title"><a href="#">Japan Exchange Survival Guide I Wish I Had</a></div>
+          <div class="s2-cell-desc">Culture shock, homesickness, and actually thriving. Real talk, not just packing lists.</div>
+        </div>
+        <div class="s2-cell-meta"><span>18 min · All Students</span><a href="#">Read →</a></div>
+      </div>
+      <div class="s2-cell" style="--sb:#4a6a48;">
+        <div class="s2-cell-bar"></div>
+        <div class="s2-cell-body">
+          <div class="s2-cell-title"><a href="#">What to Pack for a Year in Japan</a></div>
+          <div class="s2-cell-desc">Tested over a full year in Yokohama. What to bring, what to skip, what to buy there.</div>
+        </div>
+        <div class="s2-cell-meta"><span>15 min · All Students</span><a href="#">Read →</a></div>
+      </div>
+      <div class="s2-cell" style="--sb:#8a5820;">
+        <div class="s2-cell-bar"></div>
+        <div class="s2-cell-body">
+          <div class="s2-cell-title"><a href="#">How Much Does a Japan Exchange Year Actually Cost?</a></div>
+          <div class="s2-cell-desc">Real numbers. Monthly spend, what the scholarship covers, what it doesn't.</div>
+        </div>
+        <div class="s2-cell-meta"><span>12 min · Students + Parents</span><a href="#">Read →</a></div>
+      </div>
+      <div class="s2-cell" style="--sb:#6a4828;">
+        <div class="s2-cell-bar"></div>
+        <div class="s2-cell-body">
+          <div class="s2-cell-title"><a href="#">What My Host Mom Packed in My Bento</a></div>
+          <div class="s2-cell-desc">Every item in that lunchbox, every day. Bento culture, morning routine, dinner etiquette.</div>
+        </div>
+        <div class="s2-cell-meta"><span>10 min · Host Family</span><a href="#">Read →</a></div>
+      </div>
+      <div class="s2-cell" style="--sb:#4a6a48;">
+        <div class="s2-cell-bar"></div>
+        <div class="s2-cell-body">
+          <div class="s2-cell-title"><a href="#">Surviving the Daily Commute to Japanese High School</a></div>
+          <div class="s2-cell-desc">Bus 111 → train → uphill walk. Full commute breakdown.</div>
+        </div>
+        <div class="s2-cell-meta"><span>8 min · Daily Life</span><a href="#">Read →</a></div>
+      </div>
+      <div class="s2-cell" style="--sb:#8a5820;">
+        <div class="s2-cell-bar"></div>
+        <div class="s2-cell-body">
+          <div class="s2-cell-title"><a href="#">The Last Day in Japan Nobody Warns You About</a></div>
+          <div class="s2-cell-desc">What it actually feels like to pack up and leave. The goodbyes, the train ride.</div>
+        </div>
+        <div class="s2-cell-meta"><span>10 min · Exchange Life</span><a href="#">Read →</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- STYLE 3: SAKURA BRUTALIST           -->
+<!-- ═══════════════════════════════════ -->
+<div id="s3" class="style-panel">
+  <div class="s3-ticker">
+    <div class="s3-ticker-inner">★ AYACHI SAMYAL · JAPAN GUIDES · KAKEHASHI 2021 · YOKOHAMA · 横浜 ★ PRACTICAL · FIRST-PERSON · NO FILLER ★ AYACHI SAMYAL · JAPAN GUIDES ★</div>
+  </div>
+  <nav class="s3-nav">
+    <div class="s3-logo">Ayachi <span>.</span>jp</div>
+    <div class="s3-nav-links">
+      <a href="#">Home</a>
+      <a href="#" class="act">Guides</a>
+      <a href="#">Essays</a>
+      <a href="#">About</a>
+    </div>
+    <div class="s3-nav-right">横浜 · 2021</div>
+  </nav>
+
+  <div class="s3-hero">
+    <div class="s3-hero-left">
+      <div class="s3-hero-overline">Practical Guides · 実用ガイド</div>
+      <h1 class="s3-hero-title">A YEAR<br>IN <em>JAPAN</em><br>DOCUMENTED.</h1>
+      <a href="#" class="s3-hero-cta">Browse Guides →</a>
+    </div>
+    <div class="s3-hero-right">
+      <div class="s3-hero-r-top">
+        <h2>What This Is</h2>
+        <p>Everything I wish I'd had before I left India at 16. Tested over a full year in Yokohama. No fluff, no sponsorships, no AI.</p>
+      </div>
+      <div class="s3-hero-r-bottom">
+        <div class="s3-stat"><span class="s3-stat-num">8</span><span class="s3-stat-label">Guides Published</span></div>
+        <div class="s3-stat"><span class="s3-stat-num">1/21</span><span class="s3-stat-label">Selected from India</span></div>
+        <div class="s3-stat"><span class="s3-stat-num">365</span><span class="s3-stat-label">Days in Japan</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s3-main">
+    <div class="s3-section-head">
+      <h3>Quick Browse · 全ガイド</h3>
+      <span>Scroll to explore →</span>
+    </div>
+    <div class="s3-strip">
+      <div class="s3-strip-card"><div class="s3-sc-num">— 001</div><div class="s3-sc-cat">Application</div><div class="s3-sc-title">Complete Kakehashi Application Guide 2026</div><div class="s3-sc-time">12 min read</div></div>
+      <div class="s3-strip-card"><div class="s3-sc-num">— 002</div><div class="s3-sc-cat">Survival</div><div class="s3-sc-title">Japan Exchange Survival Guide I Wish I Had</div><div class="s3-sc-time">18 min read</div></div>
+      <div class="s3-strip-card"><div class="s3-sc-num">— 003</div><div class="s3-sc-cat">Packing</div><div class="s3-sc-title">What to Pack for a Year in Japan</div><div class="s3-sc-time">15 min read</div></div>
+      <div class="s3-strip-card"><div class="s3-sc-num">— 004</div><div class="s3-sc-cat">Budget</div><div class="s3-sc-title">How Much Does a Japan Exchange Year Actually Cost?</div><div class="s3-sc-time">12 min read</div></div>
+      <div class="s3-strip-card"><div class="s3-sc-num">— 005</div><div class="s3-sc-cat">Food</div><div class="s3-sc-title">What My Host Mom Packed in My Bento</div><div class="s3-sc-time">10 min read</div></div>
+      <div class="s3-strip-card"><div class="s3-sc-num">— 006</div><div class="s3-sc-cat">Commute</div><div class="s3-sc-title">Surviving the Daily Commute to Japanese High School</div><div class="s3-sc-time">8 min read</div></div>
+    </div>
+
+    <div class="s3-section-head">
+      <h3>All Guides</h3>
+      <span>6 published</span>
+    </div>
+    <div class="s3-cards">
+      <div class="s3-card"><div class="s3-card-cat">Application</div><div class="s3-card-title">Complete Kakehashi Application Guide 2026</div><div class="s3-card-desc">Essays, interviews, what the committee actually wants from you.</div></div>
+      <div class="s3-card"><div class="s3-card-cat">Survival</div><div class="s3-card-title">Japan Exchange Survival Guide</div><div class="s3-card-desc">Culture shock, homesickness, and actually thriving.</div></div>
+      <div class="s3-card"><div class="s3-card-cat">Packing</div><div class="s3-card-title">What to Pack for a Year in Japan</div><div class="s3-card-desc">Tested over a full year. What to bring, skip, buy there.</div></div>
+      <div class="s3-card"><div class="s3-card-cat">Budget</div><div class="s3-card-title">How Much Does a Japan Exchange Cost?</div><div class="s3-card-desc">Real numbers. Monthly spend, what's covered.</div></div>
+      <div class="s3-card"><div class="s3-card-cat">Food</div><div class="s3-card-title">What My Host Mom Packed in My Bento</div><div class="s3-card-desc">Every item, every morning. Bento culture decoded.</div></div>
+      <div class="s3-card"><div class="s3-card-cat">Farewell</div><div class="s3-card-title">The Last Day in Japan Nobody Warns You About</div><div class="s3-card-desc">What it actually feels like to leave.</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- STYLE 4: MORI                       -->
+<!-- ═══════════════════════════════════ -->
+<div id="s4" class="style-panel">
+  <div class="s4-header-bg">
+    <nav class="s4-nav">
+      <div class="s4-logo">
+        <span class="s4-logo-main">Ayachi Samyal</span>
+        <span class="s4-logo-jp">綾智 · サムヤル</span>
+      </div>
+      <div class="s4-nav-links">
+        <a href="#">Home</a>
+        <a href="#" class="act">Guides</a>
+        <a href="#">Essays</a>
+        <a href="#">About</a>
+      </div>
+    </nav>
+    <div class="s4-hero">
+      <div class="s4-hero-left">
+        <div class="s4-hero-season">Practical Guides · 実用ガイド</div>
+        <h1 class="s4-hero-title">A Year in<br><em>Japan</em>,<br>Documented.</h1>
+        <p class="s4-hero-desc">Everything I wish I'd had before I left India at 16. First-person, tested, no filler.</p>
+      </div>
+      <div class="s4-hero-right">
+        <div class="s4-specimen" style="--icon:'✦';">
+          <div><div class="s4-spec-label">Scholar</div><div class="s4-spec-title">Kakehashi 2021 · Yokohama</div></div>
+        </div>
+        <div class="s4-specimen" style="--icon:'♡';">
+          <div><div class="s4-spec-label">From</div><div class="s4-spec-title">India · 1 of 21 selected</div></div>
+        </div>
+        <div class="s4-specimen" style="--icon:'冊';">
+          <div><div class="s4-spec-label">Collection</div><div class="s4-spec-title">8 guides published</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="s4-rule"></div>
+
+  <div class="s4-main">
+    <div class="s4-sticky">
+      <h3>Welcome to the guide collection ♡</h3>
+      <p>Hi, I'm Ayachi. I went to Japan at 16 through the Kakehashi Project and spent a year in Yokohama with a host family, commuting to a Japanese public high school. These guides are everything I wish I had before I left.</p>
+    </div>
+
+    <!-- Accordion pillars -->
+    <div class="s4-accordion">
+      <div class="s4-acc-item open" style="--ai-bg:rgba(138,184,120,0.15);--ai-border:rgba(138,184,120,0.3);--ai-color:#4a7a45;--ai-bg2:#8ab878;--ai-color2:#4a7a45;">
+        <button class="s4-acc-trigger" onclick="toggleAcc(this)">
+          <div class="s4-acc-num">01</div>
+          <div class="s4-acc-icon" style="--ai-bg:rgba(138,184,120,0.15);--ai-border:rgba(138,184,120,0.3);--ai-color:#4a7a45;">🌿</div>
+          <div class="s4-acc-heading">
+            <div class="s4-acc-label">Application & Exchange Life</div>
+            <div class="s4-acc-title">Exchange Guides</div>
+          </div>
+          <div class="s4-acc-arrow">▼</div>
+        </button>
+        <div class="s4-acc-body">
+          <p class="s4-acc-desc">Everything you need to apply, survive, and thrive on a Japan exchange program. First-person, tested, no filler.</p>
+          <div class="s4-acc-cards" style="--ai-bg2:#8ab878;--ai-color2:#4a7a45;">
+            <div class="s4-acc-card" style="--ai-bg2:#8ab878;"><h4>Complete Kakehashi Application Guide</h4><p>Essays, interviews, what the program looks like from inside.</p><a href="#" style="--ai-color2:#4a7a45;">Read →</a></div>
+            <div class="s4-acc-card" style="--ai-bg2:#8ab878;"><h4>Japan Exchange Survival Guide</h4><p>Culture shock, homesickness, and actually thriving.</p><a href="#" style="--ai-color2:#4a7a45;">Read →</a></div>
+            <div class="s4-acc-card" style="--ai-bg2:#8ab878;--ai-bg:rgba(60,60,60,0.05);opacity:0.65;"><h4>Host Family Etiquette Guide</h4><p style="color:rgba(42,34,24,0.45);">✦ coming soon</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s4-acc-item" style="--ai-bg:rgba(192,120,60,0.12);--ai-border:rgba(192,120,60,0.25);--ai-color:#8a4820;--ai-bg2:#c07830;--ai-color2:#8a4820;">
+        <button class="s4-acc-trigger" onclick="toggleAcc(this)">
+          <div class="s4-acc-num">02</div>
+          <div class="s4-acc-icon" style="--ai-bg:rgba(192,120,60,0.12);--ai-border:rgba(192,120,60,0.25);--ai-color:#8a4820;">🍱</div>
+          <div class="s4-acc-heading">
+            <div class="s4-acc-label">Food, Festivals & Daily Life</div>
+            <div class="s4-acc-title">Japan Life</div>
+          </div>
+          <div class="s4-acc-arrow">▼</div>
+        </button>
+        <div class="s4-acc-body">
+          <p class="s4-acc-desc">What's on the table, what's in the bento, what happens at a strawberry festival in Yokohama.</p>
+          <div class="s4-acc-cards">
+            <div class="s4-acc-card" style="--ai-bg2:#c07830;"><h4>What My Host Mom Packed in My Bento</h4><p>Every item, every day. Bento culture decoded.</p><a href="#" style="--ai-color2:#8a4820;">Read →</a></div>
+            <div class="s4-acc-card" style="--ai-bg2:#c07830;"><h4>What I Ate at a Japanese Ichigo Matsuri</h4><p>A strawberry festival. Very pink. Very sticky.</p><a href="#" style="--ai-color2:#8a4820;">Read →</a></div>
+            <div class="s4-acc-card" style="--ai-bg2:#c07830;opacity:0.65;"><h4>Japanese Convenience Store Guide</h4><p style="color:rgba(42,34,24,0.45);">✦ coming soon</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s4-acc-item" style="--ai-bg:rgba(100,130,180,0.1);--ai-border:rgba(100,130,180,0.2);--ai-color:#3a5880;--ai-bg2:#6888b8;--ai-color2:#3a5880;">
+        <button class="s4-acc-trigger" onclick="toggleAcc(this)">
+          <div class="s4-acc-num">03</div>
+          <div class="s4-acc-icon" style="--ai-bg:rgba(100,130,180,0.1);--ai-border:rgba(100,130,180,0.2);--ai-color:#3a5880;">🎒</div>
+          <div class="s4-acc-heading">
+            <div class="s4-acc-label">Money, Gear & Logistics</div>
+            <div class="s4-acc-title">Practical Essentials</div>
+          </div>
+          <div class="s4-acc-arrow">▼</div>
+        </button>
+        <div class="s4-acc-body">
+          <p class="s4-acc-desc">The logistical stuff nobody tells you — SIM cards, IC cards, budgets, what to actually pack.</p>
+          <div class="s4-acc-cards">
+            <div class="s4-acc-card" style="--ai-bg2:#6888b8;"><h4>What to Pack for a Year in Japan</h4><p>Tested. Bring, skip, buy — the definitive list.</p><a href="#" style="--ai-color2:#3a5880;">Read →</a></div>
+            <div class="s4-acc-card" style="--ai-bg2:#6888b8;"><h4>How Much Does a Japan Exchange Cost?</h4><p>Real numbers. What's covered, what's not.</p><a href="#" style="--ai-color2:#3a5880;">Read →</a></div>
+            <div class="s4-acc-card" style="--ai-bg2:#6888b8;opacity:0.65;"><h4>Best SIM Cards for Japan</h4><p style="color:rgba(42,34,24,0.45);">✦ coming soon</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ -->
+<!-- STYLE 5: YORU                       -->
+<!-- ═══════════════════════════════════ -->
+<div id="s5" class="style-panel">
+  <nav class="s5-nav">
+    <div>
+      <span class="s5-logo">夜</span>
+      <span class="s5-logo-en">Ayachi Samyal</span>
+    </div>
+    <div class="s5-links">
+      <a href="#">Home</a>
+      <a href="#" class="act">Guides</a>
+      <a href="#">Essays</a>
+      <a href="#">About</a>
+    </div>
+  </nav>
+
+  <div class="s5-hero">
+    <div class="s5-hero-left">
+      <div class="s5-neon-line"></div>
+      <div class="s5-hero-label">Practical Guides · 実用ガイド</div>
+      <h1 class="s5-hero-title">A Year in<br><em>Japan</em>,<br>Documented.</h1>
+      <p class="s5-hero-subtitle">Everything I wish I'd had before I left India at 16. Packing, essays, the shape of the year nobody describes.</p>
+      <a href="#" class="s5-hero-btn">Browse All Guides →</a>
+    </div>
+    <div class="s5-hero-right">
+      <div class="s5-panel" style="--pc:rgba(255,45,135,0.3);--pc-color:#ff2d87;">
+        <div class="s5-panel-num">— 001</div>
+        <div class="s5-panel-cat">Featured Guide</div>
+        <div class="s5-panel-title">Complete Kakehashi Application Guide 2026</div>
+        <div class="s5-panel-jp">架け橋 · アジア · 2026</div>
+      </div>
+      <div class="s5-panel" style="--pc:rgba(0,212,255,0.3);--pc-color:#00d4ff;">
+        <div class="s5-panel-num">— 002</div>
+        <div class="s5-panel-cat">Most Read</div>
+        <div class="s5-panel-title">Japan Exchange Survival Guide I Wish I Had</div>
+        <div class="s5-panel-jp">実用 · 生存ガイド</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Film strip -->
+  <div class="s5-strip-wrap">
+    <div class="s5-strip-head">
+      <span class="s5-strip-label">Quick Browse · スクロール</span>
+      <div class="s5-strip-line"></div>
+    </div>
+    <div class="s5-scroll">
+      <div class="s5-window" style="--wbg:linear-gradient(135deg,#0d1a2a,#1a2a3a);--wglow:rgba(255,45,135,0.1);--wcolor:rgba(255,45,135,0.6);">
+        <div class="s5-window-top"><div class="s5-window-glyph">架</div></div>
+        <div class="s5-window-body"><div class="s5-wcat">Application</div><div class="s5-wtitle">Complete Kakehashi Application Guide</div><div class="s5-wtime">12 min read</div></div>
+      </div>
+      <div class="s5-window" style="--wbg:linear-gradient(135deg,#0a1a14,#1a2a20);--wglow:rgba(0,212,100,0.1);--wcolor:rgba(0,212,100,0.6);">
+        <div class="s5-window-top"><div class="s5-window-glyph">荷</div></div>
+        <div class="s5-window-body"><div class="s5-wcat">Packing</div><div class="s5-wtitle">What to Pack for a Year in Japan</div><div class="s5-wtime">15 min read</div></div>
+      </div>
+      <div class="s5-window" style="--wbg:linear-gradient(135deg,#1a1428,#2a2038);--wglow:rgba(180,100,255,0.1);--wcolor:rgba(180,100,255,0.6);">
+        <div class="s5-window-top"><div class="s5-window-glyph">弁</div></div>
+        <div class="s5-window-body"><div class="s5-wcat">Food</div><div class="s5-wtitle">What My Host Mom Packed in My Bento</div><div class="s5-wtime">10 min read</div></div>
+      </div>
+      <div class="s5-window" style="--wbg:linear-gradient(135deg,#1a1008,#2a1808);--wglow:rgba(255,180,0,0.1);--wcolor:rgba(255,180,0,0.6);">
+        <div class="s5-window-top"><div class="s5-window-glyph">円</div></div>
+        <div class="s5-window-body"><div class="s5-wcat">Budget</div><div class="s5-wtitle">How Much Does a Japan Exchange Actually Cost?</div><div class="s5-wtime">12 min read</div></div>
+      </div>
+      <div class="s5-window" style="--wbg:linear-gradient(135deg,#0a1428,#162038);--wglow:rgba(0,212,255,0.1);--wcolor:rgba(0,212,255,0.6);">
+        <div class="s5-window-top"><div class="s5-window-glyph">電</div></div>
+        <div class="s5-window-body"><div class="s5-wcat">Commute</div><div class="s5-wtitle">Surviving the Daily Commute to Japanese High School</div><div class="s5-wtime">8 min read</div></div>
+      </div>
+      <div class="s5-window" style="--wbg:linear-gradient(135deg,#1a0a14,#281020);--wglow:rgba(255,45,135,0.08);--wcolor:rgba(255,45,135,0.5);">
+        <div class="s5-window-top"><div class="s5-window-glyph">別</div></div>
+        <div class="s5-window-body"><div class="s5-wcat">Farewell</div><div class="s5-wtitle">The Last Day in Japan Nobody Warns You About</div><div class="s5-wtime">10 min read</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs + Cards -->
+  <div class="s5-tabs">
+    <div class="s5-tab act">All Guides</div>
+    <div class="s5-tab">Application</div>
+    <div class="s5-tab">Daily Life</div>
+    <div class="s5-tab">Essentials</div>
+  </div>
+  <div class="s5-cards-wrap">
+    <div class="s5-cards">
+      <div class="s5-card"><div class="s5-card-cat">Application</div><div class="s5-card-title">Complete Kakehashi Application Guide 2026</div><div class="s5-card-desc">Essays, interviews, what the committee actually wants from you.</div><a href="#" class="s5-card-read">Read guide →</a><div class="s5-card-jp">架</div></div>
+      <div class="s5-card"><div class="s5-card-cat">Survival</div><div class="s5-card-title">Japan Exchange Survival Guide I Wish I Had</div><div class="s5-card-desc">Culture shock, homesickness, and actually thriving. Real talk.</div><a href="#" class="s5-card-read">Read guide →</a><div class="s5-card-jp">生</div></div>
+      <div class="s5-card"><div class="s5-card-cat">Packing</div><div class="s5-card-title">What to Pack for a Year in Japan</div><div class="s5-card-desc">Tested over a full year in Yokohama. Bring, skip, buy there.</div><a href="#" class="s5-card-read">Read guide →</a><div class="s5-card-jp">荷</div></div>
+      <div class="s5-card"><div class="s5-card-cat">Budget</div><div class="s5-card-title">How Much Does a Japan Exchange Actually Cost?</div><div class="s5-card-desc">Real numbers. Monthly spend, scholarship coverage.</div><a href="#" class="s5-card-read">Read guide →</a><div class="s5-card-jp">円</div></div>
+      <div class="s5-card"><div class="s5-card-cat">Food</div><div class="s5-card-title">What My Host Mom Packed in My Bento</div><div class="s5-card-desc">Every item, every morning. Bento culture decoded.</div><a href="#" class="s5-card-read">Read guide →</a><div class="s5-card-jp">弁</div></div>
+      <div class="s5-card"><div class="s5-card-cat">Farewell</div><div class="s5-card-title">The Last Day in Japan Nobody Warns You About</div><div class="s5-card-desc">What it actually feels like to pack up and leave.</div><a href="#" class="s5-card-read">Read guide →</a><div class="s5-card-jp">別</div></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+function show(n) {
+  document.querySelectorAll('.style-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.querySelectorAll('.style-btn')[n-1].classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function toggleAcc(btn) {
+  const item = btn.closest('.s4-acc-item');
+  item.classList.toggle('open');
+}
+
+// Make film strips draggable
+document.querySelectorAll('.s1-filmstrip, .s5-scroll').forEach(el => {
+  let isDown = false, startX, scrollLeft;
+  el.addEventListener('mousedown', e => { isDown=true; startX=e.pageX-el.offsetLeft; scrollLeft=el.scrollLeft; el.style.cursor='grabbing'; });
+  el.addEventListener('mouseleave', () => { isDown=false; el.style.cursor='grab'; });
+  el.addEventListener('mouseup', () => { isDown=false; el.style.cursor='grab'; });
+  el.addEventListener('mousemove', e => { if(!isDown)return; e.preventDefault(); const x=e.pageX-el.offsetLeft; el.scrollLeft=scrollLeft-(x-startX)*1.5; });
+});
+</script>
+</body>
+</html>
